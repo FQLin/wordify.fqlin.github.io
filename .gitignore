@@ -145,3 +145,11 @@ vite.config.ts.timestamp-*
 
 # trans output
 /output
+
+__pycache__/
+.DS_Store
+Thumbs.db
+/playwright-report/
+/test-results/
+/.vitest/
+/*.html

@@ -1,25 +1,47 @@
 {
-  "name": "wordify.fqlin.github.io",
-  "version": "1.0.0",
+  "name": "wordify",
+  "version": "0.1.0",
   "description": "背单词",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://wordify.fanqinglin.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/FQLin/wordify.fqlin.github.io.git"
+    "url": "https://github.com/FQLin/wordify.fqlin.github.io.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "bugs": {
     "url": "https://github.com/FQLin/wordify.fqlin.github.io/issues"
   },
-  "homepage": "https://github.com/FQLin/wordify.fqlin.github.io#readme",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:release": "node scripts/build.mjs --release",
+    "format": "prettier --write package.json package-lock.json README.md site.config.json .prettierrc.json vitest.config.mjs playwright.config.mjs scripts/*.mjs src/assets/app.js src/assets/base.css data/*.json tests/**/*.mjs",
+    "format:check": "prettier --check package.json package-lock.json README.md site.config.json .prettierrc.json vitest.config.mjs playwright.config.mjs scripts/*.mjs src/assets/app.js src/assets/base.css data/*.json tests/**/*.mjs",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "npm run build && node scripts/run-playwright.mjs",
+    "test:e2e:headed": "npm run build && node scripts/run-playwright.mjs headed",
+    "test:e2e:chromium": "npm run build && node scripts/run-playwright.mjs chromium",
+    "test:e2e:chrome": "npm run build && node scripts/run-playwright.mjs chrome",
+    "test:install-browsers": "playwright install chromium",
+    "test:uninstall-browsers": "playwright uninstall chromium"
+  },
+  "dependencies": {
+    "clean-css": "5.3.3",
+    "esbuild": "0.25.9",
+    "html-minifier-terser": "7.2.0",
+    "json5": "2.2.3",
+    "nunjucks": "3.2.4",
+    "strip-json-comments": "5.0.1"
+  },
   "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "ajv": "8.18.0",
+    "jsdom": "26.1.0",
     "playwright": "^1.58.2",
-    "prettier": "^3.8.1"
+    "prettier": "^3.8.1",
+    "vitest": "3.2.4"
   }
 }
